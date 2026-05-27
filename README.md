@@ -1,59 +1,72 @@
-# MyApp
+# Setup & Getting Started
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
+This README describes how to prepare, run, build and troubleshoot the project. For full architecture and developer guidance see `README_FULL.md`.
 
-## Development server
+Prerequisites
+- Node.js 16+ (install via nvm recommended)
+- npm (bundled with Node) or yarn
+- Optional: Docker (for container builds)
 
-To start a local development server, run:
-
+Quick setup
+1. Clone the repo and enter the project folder:
 ```bash
-ng serve
+git clone <repo-url>
+cd /Users/narmdeshwarlal/AngularDemo/my-app
+```
+2. Install dependencies:
+```bash
+npm install
+# or
+# yarn install
+```
+3. Start development server (watch mode):
+```bash
+npm start
+```
+Open http://localhost:4200 in your browser.
+
+Build for production
+```bash
+npm run build
+# Output will be in the `dist/` folder (configured by angular.json)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+Run tests
 ```bash
-ng generate component component-name
+npm test
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+Lint
 ```bash
-ng generate --help
+npm run lint
 ```
 
-## Building
+Environment & configuration
+- Environment-specific values can be added to the build or injected at runtime. This project uses in-memory data by default; to connect to an API, update `src/app/services/student.service.ts`.
 
-To build the project run:
+Common issues & fixes
+- "Missing module" or import errors: verify relative import paths and component `imports` when using standalone components.
+- Forms not working: ensure `FormsModule` is present in the component `imports` array.
+- Port already in use: change port or stop the process using the port.
 
+Example: check Node version and install with nvm
 ```bash
-ng build
+node -v
+# if not 16+, install and use nvm
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
+source ~/.zshrc
+nvm install 16
+nvm use 16
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
+Docker (optional)
+Create a Dockerfile and build image:
 ```bash
-ng test
+docker build -t student-dashboard:latest .
+docker run -p 4200:4200 student-dashboard:latest
 ```
 
-## Running end-to-end tests
+Next steps
+- Read `README_FULL.md` for architecture, coding patterns, component responsibilities, and extension guides.
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+If you want, I can also: create a `docker-compose.yml`, add an environment example file, or update the `package.json` scripts. Which would you like next?
