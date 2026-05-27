@@ -20,9 +20,14 @@
     "@angular/platform-server": "^21.2.0",
     "@angular/router": "^21.2.0",
     "@angular/ssr": "^21.2.11",
+    "ag-grid-enterprise": "^35.3.0",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
+  },
+  "optionalDependencies": {
+    "ag-grid-angular": "^29.3.5",
+    "ag-grid-community": "^29.3.2"
   },
   "devDependencies": {
     "@angular/build": "^21.2.11",

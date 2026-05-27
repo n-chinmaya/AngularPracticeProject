@@ -25,6 +25,9 @@ import { RouterLink } from '@angular/router';
           <li>
             <a routerLink="/about" class="nav-link">About</a>
           </li>
+          <li>
+            <a routerLink="/ag-grid" class="nav-link">ag-Grid Demo</a>
+          </li>
         </ul>
       </div>
     </nav>

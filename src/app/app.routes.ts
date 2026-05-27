@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { AboutComponent } from './pages/about/about.component';
+import { AgGridDemoComponent } from './pages/ag-grid-demo/ag-grid-demo.component';
 
 // Routes array defines all pages/routes in the application
 // Each route has:
@@ -22,5 +23,11 @@ export const routes: Routes = [
   {
     path: 'about',
     component: AboutComponent
+  }
+  ,
+  // ag-Grid demo route
+  {
+    path: 'ag-grid',
+    component: AgGridDemoComponent
   }
 ];
